@@ -1,6 +1,7 @@
 package membership
 
 import (
+	"fmt"
 	"sort"
 	"sync"
 	"time"
@@ -95,6 +96,13 @@ func (r *Registry) DetectFailures() {
 
 	for _, worker := range r.workers {
 		elapsed := now.Sub(worker.LastHeartbeat)
+
+		fmt.Printf(
+			"Worker: %s | Elapsed: %v | Status: %s\n",
+			worker.Hostname,
+			elapsed,
+			worker.Status,
+		)
 
 		if elapsed >= r.deadAfter {
 			worker.Status = WorkerDead

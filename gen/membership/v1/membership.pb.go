@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.2
-// source: membership.proto
+// source: proto/membership.proto
 
 package membershipv1
 
@@ -33,7 +33,7 @@ type WorkerInfo struct {
 
 func (x *WorkerInfo) Reset() {
 	*x = WorkerInfo{}
-	mi := &file_membership_proto_msgTypes[0]
+	mi := &file_proto_membership_proto_msgTypes[0]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -45,7 +45,7 @@ func (x *WorkerInfo) String() string {
 func (*WorkerInfo) ProtoMessage() {}
 
 func (x *WorkerInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_membership_proto_msgTypes[0]
+	mi := &file_proto_membership_proto_msgTypes[0]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -58,7 +58,7 @@ func (x *WorkerInfo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WorkerInfo.ProtoReflect.Descriptor instead.
 func (*WorkerInfo) Descriptor() ([]byte, []int) {
-	return file_membership_proto_rawDescGZIP(), []int{0}
+	return file_proto_membership_proto_rawDescGZIP(), []int{0}
 }
 
 func (x *WorkerInfo) GetHostname() string {
@@ -99,7 +99,7 @@ type RegisterResponse struct {
 
 func (x *RegisterResponse) Reset() {
 	*x = RegisterResponse{}
-	mi := &file_membership_proto_msgTypes[1]
+	mi := &file_proto_membership_proto_msgTypes[1]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -111,7 +111,7 @@ func (x *RegisterResponse) String() string {
 func (*RegisterResponse) ProtoMessage() {}
 
 func (x *RegisterResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_membership_proto_msgTypes[1]
+	mi := &file_proto_membership_proto_msgTypes[1]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -124,7 +124,7 @@ func (x *RegisterResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RegisterResponse.ProtoReflect.Descriptor instead.
 func (*RegisterResponse) Descriptor() ([]byte, []int) {
-	return file_membership_proto_rawDescGZIP(), []int{1}
+	return file_proto_membership_proto_rawDescGZIP(), []int{1}
 }
 
 func (x *RegisterResponse) GetWorkerId() string {
@@ -150,7 +150,7 @@ type HeartbeatRequest struct {
 
 func (x *HeartbeatRequest) Reset() {
 	*x = HeartbeatRequest{}
-	mi := &file_membership_proto_msgTypes[2]
+	mi := &file_proto_membership_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -162,7 +162,7 @@ func (x *HeartbeatRequest) String() string {
 func (*HeartbeatRequest) ProtoMessage() {}
 
 func (x *HeartbeatRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_membership_proto_msgTypes[2]
+	mi := &file_proto_membership_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -175,7 +175,7 @@ func (x *HeartbeatRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use HeartbeatRequest.ProtoReflect.Descriptor instead.
 func (*HeartbeatRequest) Descriptor() ([]byte, []int) {
-	return file_membership_proto_rawDescGZIP(), []int{2}
+	return file_proto_membership_proto_rawDescGZIP(), []int{2}
 }
 
 func (x *HeartbeatRequest) GetWorkerId() string {
@@ -194,7 +194,7 @@ type HeartbeatResponse struct {
 
 func (x *HeartbeatResponse) Reset() {
 	*x = HeartbeatResponse{}
-	mi := &file_membership_proto_msgTypes[3]
+	mi := &file_proto_membership_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -206,7 +206,7 @@ func (x *HeartbeatResponse) String() string {
 func (*HeartbeatResponse) ProtoMessage() {}
 
 func (x *HeartbeatResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_membership_proto_msgTypes[3]
+	mi := &file_proto_membership_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -219,7 +219,7 @@ func (x *HeartbeatResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use HeartbeatResponse.ProtoReflect.Descriptor instead.
 func (*HeartbeatResponse) Descriptor() ([]byte, []int) {
-	return file_membership_proto_rawDescGZIP(), []int{3}
+	return file_proto_membership_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *HeartbeatResponse) GetAcknowledged() bool {
@@ -238,7 +238,7 @@ type DeregisterRequest struct {
 
 func (x *DeregisterRequest) Reset() {
 	*x = DeregisterRequest{}
-	mi := &file_membership_proto_msgTypes[4]
+	mi := &file_proto_membership_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -250,7 +250,7 @@ func (x *DeregisterRequest) String() string {
 func (*DeregisterRequest) ProtoMessage() {}
 
 func (x *DeregisterRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_membership_proto_msgTypes[4]
+	mi := &file_proto_membership_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -263,7 +263,7 @@ func (x *DeregisterRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeregisterRequest.ProtoReflect.Descriptor instead.
 func (*DeregisterRequest) Descriptor() ([]byte, []int) {
-	return file_membership_proto_rawDescGZIP(), []int{4}
+	return file_proto_membership_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *DeregisterRequest) GetWorkerId() string {
@@ -282,7 +282,7 @@ type DeregisterResponse struct {
 
 func (x *DeregisterResponse) Reset() {
 	*x = DeregisterResponse{}
-	mi := &file_membership_proto_msgTypes[5]
+	mi := &file_proto_membership_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -294,7 +294,7 @@ func (x *DeregisterResponse) String() string {
 func (*DeregisterResponse) ProtoMessage() {}
 
 func (x *DeregisterResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_membership_proto_msgTypes[5]
+	mi := &file_proto_membership_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -307,7 +307,7 @@ func (x *DeregisterResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeregisterResponse.ProtoReflect.Descriptor instead.
 func (*DeregisterResponse) Descriptor() ([]byte, []int) {
-	return file_membership_proto_rawDescGZIP(), []int{5}
+	return file_proto_membership_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *DeregisterResponse) GetSuccessful() bool {
@@ -317,11 +317,183 @@ func (x *DeregisterResponse) GetSuccessful() bool {
 	return false
 }
 
-var File_membership_proto protoreflect.FileDescriptor
+type Worker struct {
+	state                  protoimpl.MessageState `protogen:"open.v1"`
+	Id                     string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Hostname               string                 `protobuf:"bytes,2,opt,name=hostname,proto3" json:"hostname,omitempty"`
+	IpAddress              string                 `protobuf:"bytes,3,opt,name=ip_address,json=ipAddress,proto3" json:"ip_address,omitempty"`
+	CpuCores               int32                  `protobuf:"varint,4,opt,name=cpu_cores,json=cpuCores,proto3" json:"cpu_cores,omitempty"`
+	MemoryMb               int64                  `protobuf:"varint,5,opt,name=memory_mb,json=memoryMb,proto3" json:"memory_mb,omitempty"`
+	Status                 string                 `protobuf:"bytes,6,opt,name=status,proto3" json:"status,omitempty"`
+	LastHeartbeatUnixMilli int64                  `protobuf:"varint,7,opt,name=last_heartbeat_unix_milli,json=lastHeartbeatUnixMilli,proto3" json:"last_heartbeat_unix_milli,omitempty"`
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
 
-const file_membership_proto_rawDesc = "" +
+func (x *Worker) Reset() {
+	*x = Worker{}
+	mi := &file_proto_membership_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Worker) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Worker) ProtoMessage() {}
+
+func (x *Worker) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_membership_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Worker.ProtoReflect.Descriptor instead.
+func (*Worker) Descriptor() ([]byte, []int) {
+	return file_proto_membership_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *Worker) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *Worker) GetHostname() string {
+	if x != nil {
+		return x.Hostname
+	}
+	return ""
+}
+
+func (x *Worker) GetIpAddress() string {
+	if x != nil {
+		return x.IpAddress
+	}
+	return ""
+}
+
+func (x *Worker) GetCpuCores() int32 {
+	if x != nil {
+		return x.CpuCores
+	}
+	return 0
+}
+
+func (x *Worker) GetMemoryMb() int64 {
+	if x != nil {
+		return x.MemoryMb
+	}
+	return 0
+}
+
+func (x *Worker) GetStatus() string {
+	if x != nil {
+		return x.Status
+	}
+	return ""
+}
+
+func (x *Worker) GetLastHeartbeatUnixMilli() int64 {
+	if x != nil {
+		return x.LastHeartbeatUnixMilli
+	}
+	return 0
+}
+
+type ListWorkersRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListWorkersRequest) Reset() {
+	*x = ListWorkersRequest{}
+	mi := &file_proto_membership_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListWorkersRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListWorkersRequest) ProtoMessage() {}
+
+func (x *ListWorkersRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_membership_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListWorkersRequest.ProtoReflect.Descriptor instead.
+func (*ListWorkersRequest) Descriptor() ([]byte, []int) {
+	return file_proto_membership_proto_rawDescGZIP(), []int{7}
+}
+
+type ListWorkersResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Workers       []*Worker              `protobuf:"bytes,1,rep,name=workers,proto3" json:"workers,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListWorkersResponse) Reset() {
+	*x = ListWorkersResponse{}
+	mi := &file_proto_membership_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListWorkersResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListWorkersResponse) ProtoMessage() {}
+
+func (x *ListWorkersResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_membership_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListWorkersResponse.ProtoReflect.Descriptor instead.
+func (*ListWorkersResponse) Descriptor() ([]byte, []int) {
+	return file_proto_membership_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *ListWorkersResponse) GetWorkers() []*Worker {
+	if x != nil {
+		return x.Workers
+	}
+	return nil
+}
+
+var File_proto_membership_proto protoreflect.FileDescriptor
+
+const file_proto_membership_proto_rawDesc = "" +
 	"\n" +
-	"\x10membership.proto\x12\n" +
+	"\x16proto/membership.proto\x12\n" +
 	"membership\"\x81\x01\n" +
 	"\n" +
 	"WorkerInfo\x12\x1a\n" +
@@ -342,68 +514,87 @@ const file_membership_proto_rawDesc = "" +
 	"\x12DeregisterResponse\x12\x1e\n" +
 	"\n" +
 	"successful\x18\x01 \x01(\bR\n" +
-	"successful2\xec\x01\n" +
+	"successful\"\xe0\x01\n" +
+	"\x06Worker\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1a\n" +
+	"\bhostname\x18\x02 \x01(\tR\bhostname\x12\x1d\n" +
+	"\n" +
+	"ip_address\x18\x03 \x01(\tR\tipAddress\x12\x1b\n" +
+	"\tcpu_cores\x18\x04 \x01(\x05R\bcpuCores\x12\x1b\n" +
+	"\tmemory_mb\x18\x05 \x01(\x03R\bmemoryMb\x12\x16\n" +
+	"\x06status\x18\x06 \x01(\tR\x06status\x129\n" +
+	"\x19last_heartbeat_unix_milli\x18\a \x01(\x03R\x16lastHeartbeatUnixMilli\"\x14\n" +
+	"\x12ListWorkersRequest\"C\n" +
+	"\x13ListWorkersResponse\x12,\n" +
+	"\aworkers\x18\x01 \x03(\v2\x12.membership.WorkerR\aworkers2\xbc\x02\n" +
 	"\x11MembershipService\x12@\n" +
 	"\bRegister\x12\x16.membership.WorkerInfo\x1a\x1c.membership.RegisterResponse\x12H\n" +
 	"\tHeartbeat\x12\x1c.membership.HeartbeatRequest\x1a\x1d.membership.HeartbeatResponse\x12K\n" +
 	"\n" +
-	"Deregister\x12\x1d.membership.DeregisterRequest\x1a\x1e.membership.DeregisterResponseBSZQgithub.com/devmehtaa/distributed-computing-runtime/gen/membership/v1;membershipv1b\x06proto3"
+	"Deregister\x12\x1d.membership.DeregisterRequest\x1a\x1e.membership.DeregisterResponse\x12N\n" +
+	"\vListWorkers\x12\x1e.membership.ListWorkersRequest\x1a\x1f.membership.ListWorkersResponseBSZQgithub.com/devmehtaa/distributed-computing-runtime/gen/membership/v1;membershipv1b\x06proto3"
 
 var (
-	file_membership_proto_rawDescOnce sync.Once
-	file_membership_proto_rawDescData []byte
+	file_proto_membership_proto_rawDescOnce sync.Once
+	file_proto_membership_proto_rawDescData []byte
 )
 
-func file_membership_proto_rawDescGZIP() []byte {
-	file_membership_proto_rawDescOnce.Do(func() {
-		file_membership_proto_rawDescData = protoimpl.X.CompressGZIP(unsafe.Slice(unsafe.StringData(file_membership_proto_rawDesc), len(file_membership_proto_rawDesc)))
+func file_proto_membership_proto_rawDescGZIP() []byte {
+	file_proto_membership_proto_rawDescOnce.Do(func() {
+		file_proto_membership_proto_rawDescData = protoimpl.X.CompressGZIP(unsafe.Slice(unsafe.StringData(file_proto_membership_proto_rawDesc), len(file_proto_membership_proto_rawDesc)))
 	})
-	return file_membership_proto_rawDescData
+	return file_proto_membership_proto_rawDescData
 }
 
-var file_membership_proto_msgTypes = make([]protoimpl.MessageInfo, 6)
-var file_membership_proto_goTypes = []any{
-	(*WorkerInfo)(nil),         // 0: membership.WorkerInfo
-	(*RegisterResponse)(nil),   // 1: membership.RegisterResponse
-	(*HeartbeatRequest)(nil),   // 2: membership.HeartbeatRequest
-	(*HeartbeatResponse)(nil),  // 3: membership.HeartbeatResponse
-	(*DeregisterRequest)(nil),  // 4: membership.DeregisterRequest
-	(*DeregisterResponse)(nil), // 5: membership.DeregisterResponse
+var file_proto_membership_proto_msgTypes = make([]protoimpl.MessageInfo, 9)
+var file_proto_membership_proto_goTypes = []any{
+	(*WorkerInfo)(nil),          // 0: membership.WorkerInfo
+	(*RegisterResponse)(nil),    // 1: membership.RegisterResponse
+	(*HeartbeatRequest)(nil),    // 2: membership.HeartbeatRequest
+	(*HeartbeatResponse)(nil),   // 3: membership.HeartbeatResponse
+	(*DeregisterRequest)(nil),   // 4: membership.DeregisterRequest
+	(*DeregisterResponse)(nil),  // 5: membership.DeregisterResponse
+	(*Worker)(nil),              // 6: membership.Worker
+	(*ListWorkersRequest)(nil),  // 7: membership.ListWorkersRequest
+	(*ListWorkersResponse)(nil), // 8: membership.ListWorkersResponse
 }
-var file_membership_proto_depIdxs = []int32{
-	0, // 0: membership.MembershipService.Register:input_type -> membership.WorkerInfo
-	2, // 1: membership.MembershipService.Heartbeat:input_type -> membership.HeartbeatRequest
-	4, // 2: membership.MembershipService.Deregister:input_type -> membership.DeregisterRequest
-	1, // 3: membership.MembershipService.Register:output_type -> membership.RegisterResponse
-	3, // 4: membership.MembershipService.Heartbeat:output_type -> membership.HeartbeatResponse
-	5, // 5: membership.MembershipService.Deregister:output_type -> membership.DeregisterResponse
-	3, // [3:6] is the sub-list for method output_type
-	0, // [0:3] is the sub-list for method input_type
-	0, // [0:0] is the sub-list for extension type_name
-	0, // [0:0] is the sub-list for extension extendee
-	0, // [0:0] is the sub-list for field type_name
+var file_proto_membership_proto_depIdxs = []int32{
+	6, // 0: membership.ListWorkersResponse.workers:type_name -> membership.Worker
+	0, // 1: membership.MembershipService.Register:input_type -> membership.WorkerInfo
+	2, // 2: membership.MembershipService.Heartbeat:input_type -> membership.HeartbeatRequest
+	4, // 3: membership.MembershipService.Deregister:input_type -> membership.DeregisterRequest
+	7, // 4: membership.MembershipService.ListWorkers:input_type -> membership.ListWorkersRequest
+	1, // 5: membership.MembershipService.Register:output_type -> membership.RegisterResponse
+	3, // 6: membership.MembershipService.Heartbeat:output_type -> membership.HeartbeatResponse
+	5, // 7: membership.MembershipService.Deregister:output_type -> membership.DeregisterResponse
+	8, // 8: membership.MembershipService.ListWorkers:output_type -> membership.ListWorkersResponse
+	5, // [5:9] is the sub-list for method output_type
+	1, // [1:5] is the sub-list for method input_type
+	1, // [1:1] is the sub-list for extension type_name
+	1, // [1:1] is the sub-list for extension extendee
+	0, // [0:1] is the sub-list for field type_name
 }
 
-func init() { file_membership_proto_init() }
-func file_membership_proto_init() {
-	if File_membership_proto != nil {
+func init() { file_proto_membership_proto_init() }
+func file_proto_membership_proto_init() {
+	if File_proto_membership_proto != nil {
 		return
 	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
-			RawDescriptor: unsafe.Slice(unsafe.StringData(file_membership_proto_rawDesc), len(file_membership_proto_rawDesc)),
+			RawDescriptor: unsafe.Slice(unsafe.StringData(file_proto_membership_proto_rawDesc), len(file_proto_membership_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   6,
+			NumMessages:   9,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
-		GoTypes:           file_membership_proto_goTypes,
-		DependencyIndexes: file_membership_proto_depIdxs,
-		MessageInfos:      file_membership_proto_msgTypes,
+		GoTypes:           file_proto_membership_proto_goTypes,
+		DependencyIndexes: file_proto_membership_proto_depIdxs,
+		MessageInfos:      file_proto_membership_proto_msgTypes,
 	}.Build()
-	File_membership_proto = out.File
-	file_membership_proto_goTypes = nil
-	file_membership_proto_depIdxs = nil
+	File_proto_membership_proto = out.File
+	file_proto_membership_proto_goTypes = nil
+	file_proto_membership_proto_depIdxs = nil
 }

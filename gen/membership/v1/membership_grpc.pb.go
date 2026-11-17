@@ -2,7 +2,7 @@
 // versions:
 // - protoc-gen-go-grpc v1.6.2
 // - protoc             v7.36.2
-// source: membership.proto
+// source: proto/membership.proto
 
 package membershipv1
 
@@ -19,9 +19,10 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	MembershipService_Register_FullMethodName   = "/membership.MembershipService/Register"
-	MembershipService_Heartbeat_FullMethodName  = "/membership.MembershipService/Heartbeat"
-	MembershipService_Deregister_FullMethodName = "/membership.MembershipService/Deregister"
+	MembershipService_Register_FullMethodName    = "/membership.MembershipService/Register"
+	MembershipService_Heartbeat_FullMethodName   = "/membership.MembershipService/Heartbeat"
+	MembershipService_Deregister_FullMethodName  = "/membership.MembershipService/Deregister"
+	MembershipService_ListWorkers_FullMethodName = "/membership.MembershipService/ListWorkers"
 )
 
 // MembershipServiceClient is the client API for MembershipService service.
@@ -31,6 +32,7 @@ type MembershipServiceClient interface {
 	Register(ctx context.Context, in *WorkerInfo, opts ...grpc.CallOption) (*RegisterResponse, error)
 	Heartbeat(ctx context.Context, in *HeartbeatRequest, opts ...grpc.CallOption) (*HeartbeatResponse, error)
 	Deregister(ctx context.Context, in *DeregisterRequest, opts ...grpc.CallOption) (*DeregisterResponse, error)
+	ListWorkers(ctx context.Context, in *ListWorkersRequest, opts ...grpc.CallOption) (*ListWorkersResponse, error)
 }
 
 type membershipServiceClient struct {
@@ -71,6 +73,16 @@ func (c *membershipServiceClient) Deregister(ctx context.Context, in *Deregister
 	return out, nil
 }
 
+func (c *membershipServiceClient) ListWorkers(ctx context.Context, in *ListWorkersRequest, opts ...grpc.CallOption) (*ListWorkersResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListWorkersResponse)
+	err := c.cc.Invoke(ctx, MembershipService_ListWorkers_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // MembershipServiceServer is the server API for MembershipService service.
 // All implementations must embed UnimplementedMembershipServiceServer
 // for forward compatibility.
@@ -78,6 +90,7 @@ type MembershipServiceServer interface {
 	Register(context.Context, *WorkerInfo) (*RegisterResponse, error)
 	Heartbeat(context.Context, *HeartbeatRequest) (*HeartbeatResponse, error)
 	Deregister(context.Context, *DeregisterRequest) (*DeregisterResponse, error)
+	ListWorkers(context.Context, *ListWorkersRequest) (*ListWorkersResponse, error)
 	mustEmbedUnimplementedMembershipServiceServer()
 }
 
@@ -96,6 +109,9 @@ func (UnimplementedMembershipServiceServer) Heartbeat(context.Context, *Heartbea
 }
 func (UnimplementedMembershipServiceServer) Deregister(context.Context, *DeregisterRequest) (*DeregisterResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method Deregister not implemented")
+}
+func (UnimplementedMembershipServiceServer) ListWorkers(context.Context, *ListWorkersRequest) (*ListWorkersResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListWorkers not implemented")
 }
 func (UnimplementedMembershipServiceServer) mustEmbedUnimplementedMembershipServiceServer() {}
 func (UnimplementedMembershipServiceServer) testEmbeddedByValue()                           {}
@@ -172,6 +188,24 @@ func _MembershipService_Deregister_Handler(srv interface{}, ctx context.Context,
 	return interceptor(ctx, in, info, handler)
 }
 
+func _MembershipService_ListWorkers_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListWorkersRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(MembershipServiceServer).ListWorkers(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: MembershipService_ListWorkers_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(MembershipServiceServer).ListWorkers(ctx, req.(*ListWorkersRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // MembershipService_ServiceDesc is the grpc.ServiceDesc for MembershipService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -191,7 +225,11 @@ var MembershipService_ServiceDesc = grpc.ServiceDesc{
 			MethodName: "Deregister",
 			Handler:    _MembershipService_Deregister_Handler,
 		},
+		{
+			MethodName: "ListWorkers",
+			Handler:    _MembershipService_ListWorkers_Handler,
+		},
 	},
 	Streams:  []grpc.StreamDesc{},
-	Metadata: "membership.proto",
+	Metadata: "proto/membership.proto",
 }

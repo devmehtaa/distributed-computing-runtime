@@ -1,26 +1,99 @@
-distributed-compute/
-│
+distributed-computing-runtime/
 ├── cmd/
-│   ├── coordinator/
-│   │   └── main.go
-│   │
-│   └── worker/
-│       └── main.go
-│
+│   ├── coordinator/main.go
+│   └── worker/main.go
 ├── internal/
-│   ├── coordinator/
-│   │   └── server.go
-│   │
+│   ├── coordinator/server.go
 │   ├── membership/
+│   │   ├── worker.go
 │   │   ├── registry.go
-│   │   └── worker.go
-│   │
-│   └── worker/
-│       └── client.go
-│
+│   │   └── registry_test.go
+│   └── worker/client.go
 ├── proto/
 │   └── membership.proto
-│
-├── README.md
-└── go.mod
+└── gen/
+    └── membership/v1/
 
+Phase 1 — Cluster membership
+First milestone
+Goal: Machines can dynamically join and leave.
+
+Implement:
+- Coordinator server.
+- Worker registration.
+- Worker registry.
+- Heartbeat protocol.
+- Failure detection.
+- Graceful worker shutdown.
+Test: Start three workers, kill one, and verify that the coordinator detects its disappearance.
+
+Deliverable: A functioning dynamic cluster with live membership information.
+
+Phase 2 — Distributed task execution
+Goal: Execute a task on a remote machine.
+
+Implement:
+- Task definition and serialization.
+- Task submission API.
+- Scheduler.
+- Worker execution loop.
+- Result transmission.
+- Task status tracking.
+Test: Submit 100 independent tasks and execute them across three workers.
+
+Deliverable: A working distributed task execution engine.
+
+Phase 3 — Fault tolerance
+Critical milestone
+Goal: Work survives worker failures.
+
+Implement:
+- Task leases and timeouts.
+- Task retry mechanism.
+- Worker failure detection.
+- Reassignment of unfinished tasks.
+- Duplicate execution protection.
+- Result deduplication.
+Test: Kill a worker halfway through a 1,000-task job. The job should still complete.
+
+Deliverable: A fault-tolerant distributed execution framework.
+
+Phase 4 — Resource-aware scheduling
+Goal: Use cluster resources intelligently.
+
+Implement:
+- CPU and memory reporting.
+- Worker load tracking.
+- Dynamic task assignment.
+- Backpressure.
+- Work stealing (eventually).
+Test: Add a 16-core machine to a cluster with two 4-core machines and see whether scheduling adapts.
+
+Deliverable: A resource-aware distributed scheduler.
+
+Phase 5 — Distributed data processing
+Goal: Execute meaningful workloads.
+
+Implement:
+- Map operations.
+- Reduce operations.
+- Intermediate result handling.
+- Data partitioning.
+- Result aggregation.
+Test: Run distributed word count or matrix multiplication on a large dataset.
+
+Deliverable: A usable distributed compute framework.
+
+Phase 6 — Advanced distributed systems
+Goal: Move beyond a basic centralized cluster.
+
+Explore:
+- Coordinator replication.
+- Leader election.
+- Distributed membership protocols (Gossip).
+- Persistent job state.
+- Network partitions.
+- Checkpointing.
+- Data locality.
+- DAG-based task execution.
+Deliverable: A more production-oriented distributed runtime.
