@@ -13,6 +13,16 @@ service MembershipService {
 
     rpc ListWorkers(ListWorkersRequest)
         returns (ListWorkersResponse);
+
+    rpc SubmitTask(SubmitTaskRequest) returns (SubmitTaskResponse);
+
+    rpc RequestTask(RequestTaskRequest) returns (RequestTaskResponse);
+
+    rpc CompleteTask(CompleteTaskRequest) returns (CompleteTaskResponse);
+
+    rpc SubmitMapReduce(SubmitMapReduceRequest) returns (SubmitMapReduceResponse);
+
+    rpc GetJob(GetJobRequest) returns (GetJobResponse);
 }
 
 message WorkerInfo {
@@ -51,11 +61,78 @@ message Worker {
     int64 memory_mb = 5;
     string status = 6;
     int64 last_heartbeat_unix_milli = 7;
+    int32 used_cpu_cores = 8;
+    int64 used_memory_mb = 9;
 }
 
 message ListWorkersRequest {}
 
 message ListWorkersResponse {
     repeated Worker workers = 1;
+}
+
+message Task {
+    string id = 1;
+    string operation = 2;
+    repeated int64 numbers = 3;
+    int32 required_cpu_cores = 4;
+    int64 required_memory_mb = 5;
+}
+
+message SubmitTaskRequest {
+    string operation = 1;
+    repeated int64 numbers = 2;
+    int32 required_cpu_cores = 3;
+    int64 required_memory_mb = 4;
+    repeated string preferred_worker_ids = 5;
+}
+
+message SubmitTaskResponse {
+    string task_id = 1;
+    string status = 2;
+}
+
+message RequestTaskRequest {
+    string worker_id = 1;
+}
+
+message RequestTaskResponse {
+    bool has_task = 1;
+    Task task = 2;
+}
+
+message CompleteTaskRequest {
+    string worker_id = 1;
+    string task_id = 2;
+    int64 result = 3;
+    string error = 4;
+}
+
+message CompleteTaskResponse {
+    bool success = 1;
+    string status = 2;
+}
+
+message SubmitMapReduceRequest {
+    repeated int64 numbers = 1;
+    int32 partitions = 2;
+    string map_operation = 3;
+}
+
+message SubmitMapReduceResponse {
+    string job_id = 1;
+    string status = 2;
+}
+
+message GetJobRequest {
+    string job_id = 1;
+}
+
+message GetJobResponse {
+    string job_id = 1;
+    string status = 2;
+    int64 result = 3;
+    string error = 4;
+    repeated string task_ids = 5;
 }
 

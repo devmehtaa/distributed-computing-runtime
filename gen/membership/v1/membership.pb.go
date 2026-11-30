@@ -326,6 +326,8 @@ type Worker struct {
 	MemoryMb               int64                  `protobuf:"varint,5,opt,name=memory_mb,json=memoryMb,proto3" json:"memory_mb,omitempty"`
 	Status                 string                 `protobuf:"bytes,6,opt,name=status,proto3" json:"status,omitempty"`
 	LastHeartbeatUnixMilli int64                  `protobuf:"varint,7,opt,name=last_heartbeat_unix_milli,json=lastHeartbeatUnixMilli,proto3" json:"last_heartbeat_unix_milli,omitempty"`
+	UsedCpuCores           int32                  `protobuf:"varint,8,opt,name=used_cpu_cores,json=usedCpuCores,proto3" json:"used_cpu_cores,omitempty"`
+	UsedMemoryMb           int64                  `protobuf:"varint,9,opt,name=used_memory_mb,json=usedMemoryMb,proto3" json:"used_memory_mb,omitempty"`
 	unknownFields          protoimpl.UnknownFields
 	sizeCache              protoimpl.SizeCache
 }
@@ -405,6 +407,20 @@ func (x *Worker) GetStatus() string {
 func (x *Worker) GetLastHeartbeatUnixMilli() int64 {
 	if x != nil {
 		return x.LastHeartbeatUnixMilli
+	}
+	return 0
+}
+
+func (x *Worker) GetUsedCpuCores() int32 {
+	if x != nil {
+		return x.UsedCpuCores
+	}
+	return 0
+}
+
+func (x *Worker) GetUsedMemoryMb() int64 {
+	if x != nil {
+		return x.UsedMemoryMb
 	}
 	return 0
 }
@@ -489,6 +505,658 @@ func (x *ListWorkersResponse) GetWorkers() []*Worker {
 	return nil
 }
 
+type Task struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	Id               string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Operation        string                 `protobuf:"bytes,2,opt,name=operation,proto3" json:"operation,omitempty"`
+	Numbers          []int64                `protobuf:"varint,3,rep,packed,name=numbers,proto3" json:"numbers,omitempty"`
+	RequiredCpuCores int32                  `protobuf:"varint,4,opt,name=required_cpu_cores,json=requiredCpuCores,proto3" json:"required_cpu_cores,omitempty"`
+	RequiredMemoryMb int64                  `protobuf:"varint,5,opt,name=required_memory_mb,json=requiredMemoryMb,proto3" json:"required_memory_mb,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *Task) Reset() {
+	*x = Task{}
+	mi := &file_proto_membership_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Task) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Task) ProtoMessage() {}
+
+func (x *Task) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_membership_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Task.ProtoReflect.Descriptor instead.
+func (*Task) Descriptor() ([]byte, []int) {
+	return file_proto_membership_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *Task) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *Task) GetOperation() string {
+	if x != nil {
+		return x.Operation
+	}
+	return ""
+}
+
+func (x *Task) GetNumbers() []int64 {
+	if x != nil {
+		return x.Numbers
+	}
+	return nil
+}
+
+func (x *Task) GetRequiredCpuCores() int32 {
+	if x != nil {
+		return x.RequiredCpuCores
+	}
+	return 0
+}
+
+func (x *Task) GetRequiredMemoryMb() int64 {
+	if x != nil {
+		return x.RequiredMemoryMb
+	}
+	return 0
+}
+
+type SubmitTaskRequest struct {
+	state              protoimpl.MessageState `protogen:"open.v1"`
+	Operation          string                 `protobuf:"bytes,1,opt,name=operation,proto3" json:"operation,omitempty"`
+	Numbers            []int64                `protobuf:"varint,2,rep,packed,name=numbers,proto3" json:"numbers,omitempty"`
+	RequiredCpuCores   int32                  `protobuf:"varint,3,opt,name=required_cpu_cores,json=requiredCpuCores,proto3" json:"required_cpu_cores,omitempty"`
+	RequiredMemoryMb   int64                  `protobuf:"varint,4,opt,name=required_memory_mb,json=requiredMemoryMb,proto3" json:"required_memory_mb,omitempty"`
+	PreferredWorkerIds []string               `protobuf:"bytes,5,rep,name=preferred_worker_ids,json=preferredWorkerIds,proto3" json:"preferred_worker_ids,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
+}
+
+func (x *SubmitTaskRequest) Reset() {
+	*x = SubmitTaskRequest{}
+	mi := &file_proto_membership_proto_msgTypes[10]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SubmitTaskRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SubmitTaskRequest) ProtoMessage() {}
+
+func (x *SubmitTaskRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_membership_proto_msgTypes[10]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SubmitTaskRequest.ProtoReflect.Descriptor instead.
+func (*SubmitTaskRequest) Descriptor() ([]byte, []int) {
+	return file_proto_membership_proto_rawDescGZIP(), []int{10}
+}
+
+func (x *SubmitTaskRequest) GetOperation() string {
+	if x != nil {
+		return x.Operation
+	}
+	return ""
+}
+
+func (x *SubmitTaskRequest) GetNumbers() []int64 {
+	if x != nil {
+		return x.Numbers
+	}
+	return nil
+}
+
+func (x *SubmitTaskRequest) GetRequiredCpuCores() int32 {
+	if x != nil {
+		return x.RequiredCpuCores
+	}
+	return 0
+}
+
+func (x *SubmitTaskRequest) GetRequiredMemoryMb() int64 {
+	if x != nil {
+		return x.RequiredMemoryMb
+	}
+	return 0
+}
+
+func (x *SubmitTaskRequest) GetPreferredWorkerIds() []string {
+	if x != nil {
+		return x.PreferredWorkerIds
+	}
+	return nil
+}
+
+type SubmitTaskResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	TaskId        string                 `protobuf:"bytes,1,opt,name=task_id,json=taskId,proto3" json:"task_id,omitempty"`
+	Status        string                 `protobuf:"bytes,2,opt,name=status,proto3" json:"status,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SubmitTaskResponse) Reset() {
+	*x = SubmitTaskResponse{}
+	mi := &file_proto_membership_proto_msgTypes[11]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SubmitTaskResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SubmitTaskResponse) ProtoMessage() {}
+
+func (x *SubmitTaskResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_membership_proto_msgTypes[11]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SubmitTaskResponse.ProtoReflect.Descriptor instead.
+func (*SubmitTaskResponse) Descriptor() ([]byte, []int) {
+	return file_proto_membership_proto_rawDescGZIP(), []int{11}
+}
+
+func (x *SubmitTaskResponse) GetTaskId() string {
+	if x != nil {
+		return x.TaskId
+	}
+	return ""
+}
+
+func (x *SubmitTaskResponse) GetStatus() string {
+	if x != nil {
+		return x.Status
+	}
+	return ""
+}
+
+type RequestTaskRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	WorkerId      string                 `protobuf:"bytes,1,opt,name=worker_id,json=workerId,proto3" json:"worker_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RequestTaskRequest) Reset() {
+	*x = RequestTaskRequest{}
+	mi := &file_proto_membership_proto_msgTypes[12]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RequestTaskRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RequestTaskRequest) ProtoMessage() {}
+
+func (x *RequestTaskRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_membership_proto_msgTypes[12]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RequestTaskRequest.ProtoReflect.Descriptor instead.
+func (*RequestTaskRequest) Descriptor() ([]byte, []int) {
+	return file_proto_membership_proto_rawDescGZIP(), []int{12}
+}
+
+func (x *RequestTaskRequest) GetWorkerId() string {
+	if x != nil {
+		return x.WorkerId
+	}
+	return ""
+}
+
+type RequestTaskResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	HasTask       bool                   `protobuf:"varint,1,opt,name=has_task,json=hasTask,proto3" json:"has_task,omitempty"`
+	Task          *Task                  `protobuf:"bytes,2,opt,name=task,proto3" json:"task,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RequestTaskResponse) Reset() {
+	*x = RequestTaskResponse{}
+	mi := &file_proto_membership_proto_msgTypes[13]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RequestTaskResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RequestTaskResponse) ProtoMessage() {}
+
+func (x *RequestTaskResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_membership_proto_msgTypes[13]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RequestTaskResponse.ProtoReflect.Descriptor instead.
+func (*RequestTaskResponse) Descriptor() ([]byte, []int) {
+	return file_proto_membership_proto_rawDescGZIP(), []int{13}
+}
+
+func (x *RequestTaskResponse) GetHasTask() bool {
+	if x != nil {
+		return x.HasTask
+	}
+	return false
+}
+
+func (x *RequestTaskResponse) GetTask() *Task {
+	if x != nil {
+		return x.Task
+	}
+	return nil
+}
+
+type CompleteTaskRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	WorkerId      string                 `protobuf:"bytes,1,opt,name=worker_id,json=workerId,proto3" json:"worker_id,omitempty"`
+	TaskId        string                 `protobuf:"bytes,2,opt,name=task_id,json=taskId,proto3" json:"task_id,omitempty"`
+	Result        int64                  `protobuf:"varint,3,opt,name=result,proto3" json:"result,omitempty"`
+	Error         string                 `protobuf:"bytes,4,opt,name=error,proto3" json:"error,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CompleteTaskRequest) Reset() {
+	*x = CompleteTaskRequest{}
+	mi := &file_proto_membership_proto_msgTypes[14]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CompleteTaskRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CompleteTaskRequest) ProtoMessage() {}
+
+func (x *CompleteTaskRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_membership_proto_msgTypes[14]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CompleteTaskRequest.ProtoReflect.Descriptor instead.
+func (*CompleteTaskRequest) Descriptor() ([]byte, []int) {
+	return file_proto_membership_proto_rawDescGZIP(), []int{14}
+}
+
+func (x *CompleteTaskRequest) GetWorkerId() string {
+	if x != nil {
+		return x.WorkerId
+	}
+	return ""
+}
+
+func (x *CompleteTaskRequest) GetTaskId() string {
+	if x != nil {
+		return x.TaskId
+	}
+	return ""
+}
+
+func (x *CompleteTaskRequest) GetResult() int64 {
+	if x != nil {
+		return x.Result
+	}
+	return 0
+}
+
+func (x *CompleteTaskRequest) GetError() string {
+	if x != nil {
+		return x.Error
+	}
+	return ""
+}
+
+type CompleteTaskResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Success       bool                   `protobuf:"varint,1,opt,name=success,proto3" json:"success,omitempty"`
+	Status        string                 `protobuf:"bytes,2,opt,name=status,proto3" json:"status,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CompleteTaskResponse) Reset() {
+	*x = CompleteTaskResponse{}
+	mi := &file_proto_membership_proto_msgTypes[15]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CompleteTaskResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CompleteTaskResponse) ProtoMessage() {}
+
+func (x *CompleteTaskResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_membership_proto_msgTypes[15]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CompleteTaskResponse.ProtoReflect.Descriptor instead.
+func (*CompleteTaskResponse) Descriptor() ([]byte, []int) {
+	return file_proto_membership_proto_rawDescGZIP(), []int{15}
+}
+
+func (x *CompleteTaskResponse) GetSuccess() bool {
+	if x != nil {
+		return x.Success
+	}
+	return false
+}
+
+func (x *CompleteTaskResponse) GetStatus() string {
+	if x != nil {
+		return x.Status
+	}
+	return ""
+}
+
+type SubmitMapReduceRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Numbers       []int64                `protobuf:"varint,1,rep,packed,name=numbers,proto3" json:"numbers,omitempty"`
+	Partitions    int32                  `protobuf:"varint,2,opt,name=partitions,proto3" json:"partitions,omitempty"`
+	MapOperation  string                 `protobuf:"bytes,3,opt,name=map_operation,json=mapOperation,proto3" json:"map_operation,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SubmitMapReduceRequest) Reset() {
+	*x = SubmitMapReduceRequest{}
+	mi := &file_proto_membership_proto_msgTypes[16]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SubmitMapReduceRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SubmitMapReduceRequest) ProtoMessage() {}
+
+func (x *SubmitMapReduceRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_membership_proto_msgTypes[16]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SubmitMapReduceRequest.ProtoReflect.Descriptor instead.
+func (*SubmitMapReduceRequest) Descriptor() ([]byte, []int) {
+	return file_proto_membership_proto_rawDescGZIP(), []int{16}
+}
+
+func (x *SubmitMapReduceRequest) GetNumbers() []int64 {
+	if x != nil {
+		return x.Numbers
+	}
+	return nil
+}
+
+func (x *SubmitMapReduceRequest) GetPartitions() int32 {
+	if x != nil {
+		return x.Partitions
+	}
+	return 0
+}
+
+func (x *SubmitMapReduceRequest) GetMapOperation() string {
+	if x != nil {
+		return x.MapOperation
+	}
+	return ""
+}
+
+type SubmitMapReduceResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	JobId         string                 `protobuf:"bytes,1,opt,name=job_id,json=jobId,proto3" json:"job_id,omitempty"`
+	Status        string                 `protobuf:"bytes,2,opt,name=status,proto3" json:"status,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SubmitMapReduceResponse) Reset() {
+	*x = SubmitMapReduceResponse{}
+	mi := &file_proto_membership_proto_msgTypes[17]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SubmitMapReduceResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SubmitMapReduceResponse) ProtoMessage() {}
+
+func (x *SubmitMapReduceResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_membership_proto_msgTypes[17]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SubmitMapReduceResponse.ProtoReflect.Descriptor instead.
+func (*SubmitMapReduceResponse) Descriptor() ([]byte, []int) {
+	return file_proto_membership_proto_rawDescGZIP(), []int{17}
+}
+
+func (x *SubmitMapReduceResponse) GetJobId() string {
+	if x != nil {
+		return x.JobId
+	}
+	return ""
+}
+
+func (x *SubmitMapReduceResponse) GetStatus() string {
+	if x != nil {
+		return x.Status
+	}
+	return ""
+}
+
+type GetJobRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	JobId         string                 `protobuf:"bytes,1,opt,name=job_id,json=jobId,proto3" json:"job_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetJobRequest) Reset() {
+	*x = GetJobRequest{}
+	mi := &file_proto_membership_proto_msgTypes[18]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetJobRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetJobRequest) ProtoMessage() {}
+
+func (x *GetJobRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_membership_proto_msgTypes[18]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetJobRequest.ProtoReflect.Descriptor instead.
+func (*GetJobRequest) Descriptor() ([]byte, []int) {
+	return file_proto_membership_proto_rawDescGZIP(), []int{18}
+}
+
+func (x *GetJobRequest) GetJobId() string {
+	if x != nil {
+		return x.JobId
+	}
+	return ""
+}
+
+type GetJobResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	JobId         string                 `protobuf:"bytes,1,opt,name=job_id,json=jobId,proto3" json:"job_id,omitempty"`
+	Status        string                 `protobuf:"bytes,2,opt,name=status,proto3" json:"status,omitempty"`
+	Result        int64                  `protobuf:"varint,3,opt,name=result,proto3" json:"result,omitempty"`
+	Error         string                 `protobuf:"bytes,4,opt,name=error,proto3" json:"error,omitempty"`
+	TaskIds       []string               `protobuf:"bytes,5,rep,name=task_ids,json=taskIds,proto3" json:"task_ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetJobResponse) Reset() {
+	*x = GetJobResponse{}
+	mi := &file_proto_membership_proto_msgTypes[19]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetJobResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetJobResponse) ProtoMessage() {}
+
+func (x *GetJobResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_membership_proto_msgTypes[19]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetJobResponse.ProtoReflect.Descriptor instead.
+func (*GetJobResponse) Descriptor() ([]byte, []int) {
+	return file_proto_membership_proto_rawDescGZIP(), []int{19}
+}
+
+func (x *GetJobResponse) GetJobId() string {
+	if x != nil {
+		return x.JobId
+	}
+	return ""
+}
+
+func (x *GetJobResponse) GetStatus() string {
+	if x != nil {
+		return x.Status
+	}
+	return ""
+}
+
+func (x *GetJobResponse) GetResult() int64 {
+	if x != nil {
+		return x.Result
+	}
+	return 0
+}
+
+func (x *GetJobResponse) GetError() string {
+	if x != nil {
+		return x.Error
+	}
+	return ""
+}
+
+func (x *GetJobResponse) GetTaskIds() []string {
+	if x != nil {
+		return x.TaskIds
+	}
+	return nil
+}
+
 var File_proto_membership_proto protoreflect.FileDescriptor
 
 const file_proto_membership_proto_rawDesc = "" +
@@ -514,7 +1182,7 @@ const file_proto_membership_proto_rawDesc = "" +
 	"\x12DeregisterResponse\x12\x1e\n" +
 	"\n" +
 	"successful\x18\x01 \x01(\bR\n" +
-	"successful\"\xe0\x01\n" +
+	"successful\"\xac\x02\n" +
 	"\x06Worker\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1a\n" +
 	"\bhostname\x18\x02 \x01(\tR\bhostname\x12\x1d\n" +
@@ -523,16 +1191,69 @@ const file_proto_membership_proto_rawDesc = "" +
 	"\tcpu_cores\x18\x04 \x01(\x05R\bcpuCores\x12\x1b\n" +
 	"\tmemory_mb\x18\x05 \x01(\x03R\bmemoryMb\x12\x16\n" +
 	"\x06status\x18\x06 \x01(\tR\x06status\x129\n" +
-	"\x19last_heartbeat_unix_milli\x18\a \x01(\x03R\x16lastHeartbeatUnixMilli\"\x14\n" +
+	"\x19last_heartbeat_unix_milli\x18\a \x01(\x03R\x16lastHeartbeatUnixMilli\x12$\n" +
+	"\x0eused_cpu_cores\x18\b \x01(\x05R\fusedCpuCores\x12$\n" +
+	"\x0eused_memory_mb\x18\t \x01(\x03R\fusedMemoryMb\"\x14\n" +
 	"\x12ListWorkersRequest\"C\n" +
 	"\x13ListWorkersResponse\x12,\n" +
-	"\aworkers\x18\x01 \x03(\v2\x12.membership.WorkerR\aworkers2\xbc\x02\n" +
+	"\aworkers\x18\x01 \x03(\v2\x12.membership.WorkerR\aworkers\"\xaa\x01\n" +
+	"\x04Task\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1c\n" +
+	"\toperation\x18\x02 \x01(\tR\toperation\x12\x18\n" +
+	"\anumbers\x18\x03 \x03(\x03R\anumbers\x12,\n" +
+	"\x12required_cpu_cores\x18\x04 \x01(\x05R\x10requiredCpuCores\x12,\n" +
+	"\x12required_memory_mb\x18\x05 \x01(\x03R\x10requiredMemoryMb\"\xd9\x01\n" +
+	"\x11SubmitTaskRequest\x12\x1c\n" +
+	"\toperation\x18\x01 \x01(\tR\toperation\x12\x18\n" +
+	"\anumbers\x18\x02 \x03(\x03R\anumbers\x12,\n" +
+	"\x12required_cpu_cores\x18\x03 \x01(\x05R\x10requiredCpuCores\x12,\n" +
+	"\x12required_memory_mb\x18\x04 \x01(\x03R\x10requiredMemoryMb\x120\n" +
+	"\x14preferred_worker_ids\x18\x05 \x03(\tR\x12preferredWorkerIds\"E\n" +
+	"\x12SubmitTaskResponse\x12\x17\n" +
+	"\atask_id\x18\x01 \x01(\tR\x06taskId\x12\x16\n" +
+	"\x06status\x18\x02 \x01(\tR\x06status\"1\n" +
+	"\x12RequestTaskRequest\x12\x1b\n" +
+	"\tworker_id\x18\x01 \x01(\tR\bworkerId\"V\n" +
+	"\x13RequestTaskResponse\x12\x19\n" +
+	"\bhas_task\x18\x01 \x01(\bR\ahasTask\x12$\n" +
+	"\x04task\x18\x02 \x01(\v2\x10.membership.TaskR\x04task\"y\n" +
+	"\x13CompleteTaskRequest\x12\x1b\n" +
+	"\tworker_id\x18\x01 \x01(\tR\bworkerId\x12\x17\n" +
+	"\atask_id\x18\x02 \x01(\tR\x06taskId\x12\x16\n" +
+	"\x06result\x18\x03 \x01(\x03R\x06result\x12\x14\n" +
+	"\x05error\x18\x04 \x01(\tR\x05error\"H\n" +
+	"\x14CompleteTaskResponse\x12\x18\n" +
+	"\asuccess\x18\x01 \x01(\bR\asuccess\x12\x16\n" +
+	"\x06status\x18\x02 \x01(\tR\x06status\"w\n" +
+	"\x16SubmitMapReduceRequest\x12\x18\n" +
+	"\anumbers\x18\x01 \x03(\x03R\anumbers\x12\x1e\n" +
+	"\n" +
+	"partitions\x18\x02 \x01(\x05R\n" +
+	"partitions\x12#\n" +
+	"\rmap_operation\x18\x03 \x01(\tR\fmapOperation\"H\n" +
+	"\x17SubmitMapReduceResponse\x12\x15\n" +
+	"\x06job_id\x18\x01 \x01(\tR\x05jobId\x12\x16\n" +
+	"\x06status\x18\x02 \x01(\tR\x06status\"&\n" +
+	"\rGetJobRequest\x12\x15\n" +
+	"\x06job_id\x18\x01 \x01(\tR\x05jobId\"\x88\x01\n" +
+	"\x0eGetJobResponse\x12\x15\n" +
+	"\x06job_id\x18\x01 \x01(\tR\x05jobId\x12\x16\n" +
+	"\x06status\x18\x02 \x01(\tR\x06status\x12\x16\n" +
+	"\x06result\x18\x03 \x01(\x03R\x06result\x12\x14\n" +
+	"\x05error\x18\x04 \x01(\tR\x05error\x12\x19\n" +
+	"\btask_ids\x18\x05 \x03(\tR\ataskIds2\xc9\x05\n" +
 	"\x11MembershipService\x12@\n" +
 	"\bRegister\x12\x16.membership.WorkerInfo\x1a\x1c.membership.RegisterResponse\x12H\n" +
 	"\tHeartbeat\x12\x1c.membership.HeartbeatRequest\x1a\x1d.membership.HeartbeatResponse\x12K\n" +
 	"\n" +
 	"Deregister\x12\x1d.membership.DeregisterRequest\x1a\x1e.membership.DeregisterResponse\x12N\n" +
-	"\vListWorkers\x12\x1e.membership.ListWorkersRequest\x1a\x1f.membership.ListWorkersResponseBSZQgithub.com/devmehtaa/distributed-computing-runtime/gen/membership/v1;membershipv1b\x06proto3"
+	"\vListWorkers\x12\x1e.membership.ListWorkersRequest\x1a\x1f.membership.ListWorkersResponse\x12K\n" +
+	"\n" +
+	"SubmitTask\x12\x1d.membership.SubmitTaskRequest\x1a\x1e.membership.SubmitTaskResponse\x12N\n" +
+	"\vRequestTask\x12\x1e.membership.RequestTaskRequest\x1a\x1f.membership.RequestTaskResponse\x12Q\n" +
+	"\fCompleteTask\x12\x1f.membership.CompleteTaskRequest\x1a .membership.CompleteTaskResponse\x12Z\n" +
+	"\x0fSubmitMapReduce\x12\".membership.SubmitMapReduceRequest\x1a#.membership.SubmitMapReduceResponse\x12?\n" +
+	"\x06GetJob\x12\x19.membership.GetJobRequest\x1a\x1a.membership.GetJobResponseBSZQgithub.com/devmehtaa/distributed-computing-runtime/gen/membership/v1;membershipv1b\x06proto3"
 
 var (
 	file_proto_membership_proto_rawDescOnce sync.Once
@@ -546,33 +1267,55 @@ func file_proto_membership_proto_rawDescGZIP() []byte {
 	return file_proto_membership_proto_rawDescData
 }
 
-var file_proto_membership_proto_msgTypes = make([]protoimpl.MessageInfo, 9)
+var file_proto_membership_proto_msgTypes = make([]protoimpl.MessageInfo, 20)
 var file_proto_membership_proto_goTypes = []any{
-	(*WorkerInfo)(nil),          // 0: membership.WorkerInfo
-	(*RegisterResponse)(nil),    // 1: membership.RegisterResponse
-	(*HeartbeatRequest)(nil),    // 2: membership.HeartbeatRequest
-	(*HeartbeatResponse)(nil),   // 3: membership.HeartbeatResponse
-	(*DeregisterRequest)(nil),   // 4: membership.DeregisterRequest
-	(*DeregisterResponse)(nil),  // 5: membership.DeregisterResponse
-	(*Worker)(nil),              // 6: membership.Worker
-	(*ListWorkersRequest)(nil),  // 7: membership.ListWorkersRequest
-	(*ListWorkersResponse)(nil), // 8: membership.ListWorkersResponse
+	(*WorkerInfo)(nil),              // 0: membership.WorkerInfo
+	(*RegisterResponse)(nil),        // 1: membership.RegisterResponse
+	(*HeartbeatRequest)(nil),        // 2: membership.HeartbeatRequest
+	(*HeartbeatResponse)(nil),       // 3: membership.HeartbeatResponse
+	(*DeregisterRequest)(nil),       // 4: membership.DeregisterRequest
+	(*DeregisterResponse)(nil),      // 5: membership.DeregisterResponse
+	(*Worker)(nil),                  // 6: membership.Worker
+	(*ListWorkersRequest)(nil),      // 7: membership.ListWorkersRequest
+	(*ListWorkersResponse)(nil),     // 8: membership.ListWorkersResponse
+	(*Task)(nil),                    // 9: membership.Task
+	(*SubmitTaskRequest)(nil),       // 10: membership.SubmitTaskRequest
+	(*SubmitTaskResponse)(nil),      // 11: membership.SubmitTaskResponse
+	(*RequestTaskRequest)(nil),      // 12: membership.RequestTaskRequest
+	(*RequestTaskResponse)(nil),     // 13: membership.RequestTaskResponse
+	(*CompleteTaskRequest)(nil),     // 14: membership.CompleteTaskRequest
+	(*CompleteTaskResponse)(nil),    // 15: membership.CompleteTaskResponse
+	(*SubmitMapReduceRequest)(nil),  // 16: membership.SubmitMapReduceRequest
+	(*SubmitMapReduceResponse)(nil), // 17: membership.SubmitMapReduceResponse
+	(*GetJobRequest)(nil),           // 18: membership.GetJobRequest
+	(*GetJobResponse)(nil),          // 19: membership.GetJobResponse
 }
 var file_proto_membership_proto_depIdxs = []int32{
-	6, // 0: membership.ListWorkersResponse.workers:type_name -> membership.Worker
-	0, // 1: membership.MembershipService.Register:input_type -> membership.WorkerInfo
-	2, // 2: membership.MembershipService.Heartbeat:input_type -> membership.HeartbeatRequest
-	4, // 3: membership.MembershipService.Deregister:input_type -> membership.DeregisterRequest
-	7, // 4: membership.MembershipService.ListWorkers:input_type -> membership.ListWorkersRequest
-	1, // 5: membership.MembershipService.Register:output_type -> membership.RegisterResponse
-	3, // 6: membership.MembershipService.Heartbeat:output_type -> membership.HeartbeatResponse
-	5, // 7: membership.MembershipService.Deregister:output_type -> membership.DeregisterResponse
-	8, // 8: membership.MembershipService.ListWorkers:output_type -> membership.ListWorkersResponse
-	5, // [5:9] is the sub-list for method output_type
-	1, // [1:5] is the sub-list for method input_type
-	1, // [1:1] is the sub-list for extension type_name
-	1, // [1:1] is the sub-list for extension extendee
-	0, // [0:1] is the sub-list for field type_name
+	6,  // 0: membership.ListWorkersResponse.workers:type_name -> membership.Worker
+	9,  // 1: membership.RequestTaskResponse.task:type_name -> membership.Task
+	0,  // 2: membership.MembershipService.Register:input_type -> membership.WorkerInfo
+	2,  // 3: membership.MembershipService.Heartbeat:input_type -> membership.HeartbeatRequest
+	4,  // 4: membership.MembershipService.Deregister:input_type -> membership.DeregisterRequest
+	7,  // 5: membership.MembershipService.ListWorkers:input_type -> membership.ListWorkersRequest
+	10, // 6: membership.MembershipService.SubmitTask:input_type -> membership.SubmitTaskRequest
+	12, // 7: membership.MembershipService.RequestTask:input_type -> membership.RequestTaskRequest
+	14, // 8: membership.MembershipService.CompleteTask:input_type -> membership.CompleteTaskRequest
+	16, // 9: membership.MembershipService.SubmitMapReduce:input_type -> membership.SubmitMapReduceRequest
+	18, // 10: membership.MembershipService.GetJob:input_type -> membership.GetJobRequest
+	1,  // 11: membership.MembershipService.Register:output_type -> membership.RegisterResponse
+	3,  // 12: membership.MembershipService.Heartbeat:output_type -> membership.HeartbeatResponse
+	5,  // 13: membership.MembershipService.Deregister:output_type -> membership.DeregisterResponse
+	8,  // 14: membership.MembershipService.ListWorkers:output_type -> membership.ListWorkersResponse
+	11, // 15: membership.MembershipService.SubmitTask:output_type -> membership.SubmitTaskResponse
+	13, // 16: membership.MembershipService.RequestTask:output_type -> membership.RequestTaskResponse
+	15, // 17: membership.MembershipService.CompleteTask:output_type -> membership.CompleteTaskResponse
+	17, // 18: membership.MembershipService.SubmitMapReduce:output_type -> membership.SubmitMapReduceResponse
+	19, // 19: membership.MembershipService.GetJob:output_type -> membership.GetJobResponse
+	11, // [11:20] is the sub-list for method output_type
+	2,  // [2:11] is the sub-list for method input_type
+	2,  // [2:2] is the sub-list for extension type_name
+	2,  // [2:2] is the sub-list for extension extendee
+	0,  // [0:2] is the sub-list for field type_name
 }
 
 func init() { file_proto_membership_proto_init() }
@@ -586,7 +1329,7 @@ func file_proto_membership_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_proto_membership_proto_rawDesc), len(file_proto_membership_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   9,
+			NumMessages:   20,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

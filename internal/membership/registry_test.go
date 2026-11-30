@@ -61,7 +61,9 @@ func TestFailureDetection(t *testing.T) {
 	id := registry.Register("machine-a", "127.0.0.1", 8, 16384)
 
 	time.Sleep(30 * time.Millisecond)
-	registry.DetectFailures()
+	if dead := registry.DetectFailures(); len(dead) != 0 {
+		t.Fatal("worker should not be dead yet")
+	}
 
 	workers := registry.ListWorkers()
 
@@ -70,11 +72,14 @@ func TestFailureDetection(t *testing.T) {
 	}
 
 	time.Sleep(30 * time.Millisecond)
-	registry.DetectFailures()
+	dead := registry.DetectFailures()
 
 	workers = registry.ListWorkers()
 
 	if workers[0].Status != WorkerDead {
 		t.Fatal("worker should be DEAD")
+	}
+	if len(dead) != 1 || dead[0] != id {
+		t.Fatalf("expected dead transition for %s, got %v", id, dead)
 	}
 }

@@ -51,12 +51,21 @@ func main() {
 
 	log.Printf("Worker registered successfully. ID: %s", client.WorkerID())
 
-	// Start sending heartbeats.
-	log.Println("Sending heartbeats every 3 seconds...")
+	// Heartbeats and task execution run independently. A cancelled process
+	// exits both loops and deregisters below; a hard kill is detected by the
+	// coordinator timeout and any leased tasks are reassigned.
+	workerCtx, stopWorker := context.WithCancel(ctx)
+	defer stopWorker()
+	heartbeatErrors := make(chan error, 1)
+	go func() { heartbeatErrors <- client.Run(workerCtx, 3*time.Second) }()
 
-	err = client.Run(ctx, 3*time.Second)
-	if err != nil {
-		log.Printf("Worker stopped unexpectedly: %v", err)
+	log.Println("Worker ready; polling for tasks every 100ms")
+	if err := client.RunTaskLoop(workerCtx, 100*time.Millisecond); err != nil && workerCtx.Err() == nil {
+		log.Printf("Task loop stopped unexpectedly: %v", err)
+		stopWorker()
+	}
+	if err := <-heartbeatErrors; err != nil && ctx.Err() == nil {
+		log.Printf("Heartbeat loop stopped unexpectedly: %v", err)
 	}
 
 	// Gracefully deregister.

@@ -1,7 +1,6 @@
 package membership
 
 import (
-	"fmt"
 	"sort"
 	"sync"
 	"time"
@@ -87,29 +86,30 @@ func (r *Registry) Deregister(workerID string) bool {
 	return true
 }
 
-// DetectFailures identifies workers that stopped sending heartbeats.
-func (r *Registry) DetectFailures() {
+// DetectFailures identifies workers that stopped sending heartbeats and returns
+// workers that transitioned to DEAD during this pass. Keeping dead workers in
+// the registry makes the current cluster state observable to clients.
+func (r *Registry) DetectFailures() []string {
 	r.mu.Lock()
 	defer r.mu.Unlock()
 
 	now := time.Now()
+	dead := make([]string, 0)
 
 	for _, worker := range r.workers {
 		elapsed := now.Sub(worker.LastHeartbeat)
 
-		fmt.Printf(
-			"Worker: %s | Elapsed: %v | Status: %s\n",
-			worker.Hostname,
-			elapsed,
-			worker.Status,
-		)
-
 		if elapsed >= r.deadAfter {
+			if worker.Status != WorkerDead {
+				dead = append(dead, worker.ID)
+			}
 			worker.Status = WorkerDead
 		} else if elapsed >= r.suspectAfter {
 			worker.Status = WorkerSuspect
 		}
 	}
+
+	return dead
 }
 
 // ListWorkers returns a snapshot of registered workers.

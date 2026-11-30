@@ -19,10 +19,15 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	MembershipService_Register_FullMethodName    = "/membership.MembershipService/Register"
-	MembershipService_Heartbeat_FullMethodName   = "/membership.MembershipService/Heartbeat"
-	MembershipService_Deregister_FullMethodName  = "/membership.MembershipService/Deregister"
-	MembershipService_ListWorkers_FullMethodName = "/membership.MembershipService/ListWorkers"
+	MembershipService_Register_FullMethodName        = "/membership.MembershipService/Register"
+	MembershipService_Heartbeat_FullMethodName       = "/membership.MembershipService/Heartbeat"
+	MembershipService_Deregister_FullMethodName      = "/membership.MembershipService/Deregister"
+	MembershipService_ListWorkers_FullMethodName     = "/membership.MembershipService/ListWorkers"
+	MembershipService_SubmitTask_FullMethodName      = "/membership.MembershipService/SubmitTask"
+	MembershipService_RequestTask_FullMethodName     = "/membership.MembershipService/RequestTask"
+	MembershipService_CompleteTask_FullMethodName    = "/membership.MembershipService/CompleteTask"
+	MembershipService_SubmitMapReduce_FullMethodName = "/membership.MembershipService/SubmitMapReduce"
+	MembershipService_GetJob_FullMethodName          = "/membership.MembershipService/GetJob"
 )
 
 // MembershipServiceClient is the client API for MembershipService service.
@@ -33,6 +38,11 @@ type MembershipServiceClient interface {
 	Heartbeat(ctx context.Context, in *HeartbeatRequest, opts ...grpc.CallOption) (*HeartbeatResponse, error)
 	Deregister(ctx context.Context, in *DeregisterRequest, opts ...grpc.CallOption) (*DeregisterResponse, error)
 	ListWorkers(ctx context.Context, in *ListWorkersRequest, opts ...grpc.CallOption) (*ListWorkersResponse, error)
+	SubmitTask(ctx context.Context, in *SubmitTaskRequest, opts ...grpc.CallOption) (*SubmitTaskResponse, error)
+	RequestTask(ctx context.Context, in *RequestTaskRequest, opts ...grpc.CallOption) (*RequestTaskResponse, error)
+	CompleteTask(ctx context.Context, in *CompleteTaskRequest, opts ...grpc.CallOption) (*CompleteTaskResponse, error)
+	SubmitMapReduce(ctx context.Context, in *SubmitMapReduceRequest, opts ...grpc.CallOption) (*SubmitMapReduceResponse, error)
+	GetJob(ctx context.Context, in *GetJobRequest, opts ...grpc.CallOption) (*GetJobResponse, error)
 }
 
 type membershipServiceClient struct {
@@ -83,6 +93,56 @@ func (c *membershipServiceClient) ListWorkers(ctx context.Context, in *ListWorke
 	return out, nil
 }
 
+func (c *membershipServiceClient) SubmitTask(ctx context.Context, in *SubmitTaskRequest, opts ...grpc.CallOption) (*SubmitTaskResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SubmitTaskResponse)
+	err := c.cc.Invoke(ctx, MembershipService_SubmitTask_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *membershipServiceClient) RequestTask(ctx context.Context, in *RequestTaskRequest, opts ...grpc.CallOption) (*RequestTaskResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RequestTaskResponse)
+	err := c.cc.Invoke(ctx, MembershipService_RequestTask_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *membershipServiceClient) CompleteTask(ctx context.Context, in *CompleteTaskRequest, opts ...grpc.CallOption) (*CompleteTaskResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CompleteTaskResponse)
+	err := c.cc.Invoke(ctx, MembershipService_CompleteTask_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *membershipServiceClient) SubmitMapReduce(ctx context.Context, in *SubmitMapReduceRequest, opts ...grpc.CallOption) (*SubmitMapReduceResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SubmitMapReduceResponse)
+	err := c.cc.Invoke(ctx, MembershipService_SubmitMapReduce_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *membershipServiceClient) GetJob(ctx context.Context, in *GetJobRequest, opts ...grpc.CallOption) (*GetJobResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetJobResponse)
+	err := c.cc.Invoke(ctx, MembershipService_GetJob_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // MembershipServiceServer is the server API for MembershipService service.
 // All implementations must embed UnimplementedMembershipServiceServer
 // for forward compatibility.
@@ -91,6 +151,11 @@ type MembershipServiceServer interface {
 	Heartbeat(context.Context, *HeartbeatRequest) (*HeartbeatResponse, error)
 	Deregister(context.Context, *DeregisterRequest) (*DeregisterResponse, error)
 	ListWorkers(context.Context, *ListWorkersRequest) (*ListWorkersResponse, error)
+	SubmitTask(context.Context, *SubmitTaskRequest) (*SubmitTaskResponse, error)
+	RequestTask(context.Context, *RequestTaskRequest) (*RequestTaskResponse, error)
+	CompleteTask(context.Context, *CompleteTaskRequest) (*CompleteTaskResponse, error)
+	SubmitMapReduce(context.Context, *SubmitMapReduceRequest) (*SubmitMapReduceResponse, error)
+	GetJob(context.Context, *GetJobRequest) (*GetJobResponse, error)
 	mustEmbedUnimplementedMembershipServiceServer()
 }
 
@@ -112,6 +177,21 @@ func (UnimplementedMembershipServiceServer) Deregister(context.Context, *Deregis
 }
 func (UnimplementedMembershipServiceServer) ListWorkers(context.Context, *ListWorkersRequest) (*ListWorkersResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListWorkers not implemented")
+}
+func (UnimplementedMembershipServiceServer) SubmitTask(context.Context, *SubmitTaskRequest) (*SubmitTaskResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method SubmitTask not implemented")
+}
+func (UnimplementedMembershipServiceServer) RequestTask(context.Context, *RequestTaskRequest) (*RequestTaskResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method RequestTask not implemented")
+}
+func (UnimplementedMembershipServiceServer) CompleteTask(context.Context, *CompleteTaskRequest) (*CompleteTaskResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method CompleteTask not implemented")
+}
+func (UnimplementedMembershipServiceServer) SubmitMapReduce(context.Context, *SubmitMapReduceRequest) (*SubmitMapReduceResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method SubmitMapReduce not implemented")
+}
+func (UnimplementedMembershipServiceServer) GetJob(context.Context, *GetJobRequest) (*GetJobResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetJob not implemented")
 }
 func (UnimplementedMembershipServiceServer) mustEmbedUnimplementedMembershipServiceServer() {}
 func (UnimplementedMembershipServiceServer) testEmbeddedByValue()                           {}
@@ -206,6 +286,96 @@ func _MembershipService_ListWorkers_Handler(srv interface{}, ctx context.Context
 	return interceptor(ctx, in, info, handler)
 }
 
+func _MembershipService_SubmitTask_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SubmitTaskRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(MembershipServiceServer).SubmitTask(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: MembershipService_SubmitTask_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(MembershipServiceServer).SubmitTask(ctx, req.(*SubmitTaskRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _MembershipService_RequestTask_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RequestTaskRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(MembershipServiceServer).RequestTask(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: MembershipService_RequestTask_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(MembershipServiceServer).RequestTask(ctx, req.(*RequestTaskRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _MembershipService_CompleteTask_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CompleteTaskRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(MembershipServiceServer).CompleteTask(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: MembershipService_CompleteTask_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(MembershipServiceServer).CompleteTask(ctx, req.(*CompleteTaskRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _MembershipService_SubmitMapReduce_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SubmitMapReduceRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(MembershipServiceServer).SubmitMapReduce(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: MembershipService_SubmitMapReduce_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(MembershipServiceServer).SubmitMapReduce(ctx, req.(*SubmitMapReduceRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _MembershipService_GetJob_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetJobRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(MembershipServiceServer).GetJob(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: MembershipService_GetJob_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(MembershipServiceServer).GetJob(ctx, req.(*GetJobRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // MembershipService_ServiceDesc is the grpc.ServiceDesc for MembershipService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -228,6 +398,26 @@ var MembershipService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ListWorkers",
 			Handler:    _MembershipService_ListWorkers_Handler,
+		},
+		{
+			MethodName: "SubmitTask",
+			Handler:    _MembershipService_SubmitTask_Handler,
+		},
+		{
+			MethodName: "RequestTask",
+			Handler:    _MembershipService_RequestTask_Handler,
+		},
+		{
+			MethodName: "CompleteTask",
+			Handler:    _MembershipService_CompleteTask_Handler,
+		},
+		{
+			MethodName: "SubmitMapReduce",
+			Handler:    _MembershipService_SubmitMapReduce_Handler,
+		},
+		{
+			MethodName: "GetJob",
+			Handler:    _MembershipService_GetJob_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

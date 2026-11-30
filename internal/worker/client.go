@@ -120,6 +120,80 @@ func (c *Client) Deregister(ctx context.Context) error {
 	return nil
 }
 
+// RunTaskLoop pulls work from the coordinator and reports each terminal
+// result. It intentionally uses pull scheduling: an idle worker is the one
+// that asks for work, so a slow worker cannot be over-filled with tasks.
+func (c *Client) RunTaskLoop(ctx context.Context, pollInterval time.Duration) error {
+	if c.workerID == "" {
+		return fmt.Errorf("worker must register before requesting tasks")
+	}
+	if pollInterval <= 0 {
+		return fmt.Errorf("task poll interval must be positive")
+	}
+
+	ticker := time.NewTicker(pollInterval)
+	defer ticker.Stop()
+
+	for {
+		select {
+		case <-ctx.Done():
+			return nil
+		default:
+		}
+
+		requestCtx, cancel := context.WithTimeout(ctx, 2*time.Second)
+		response, err := c.client.RequestTask(requestCtx, &membershipv1.RequestTaskRequest{WorkerId: c.workerID})
+		cancel()
+		if err != nil {
+			return fmt.Errorf("request task: %w", err)
+		}
+
+		if !response.GetHasTask() {
+			select {
+			case <-ctx.Done():
+				return nil
+			case <-ticker.C:
+			}
+			continue
+		}
+
+		result, executionError := execute(response.GetTask())
+		completeCtx, cancel := context.WithTimeout(ctx, 2*time.Second)
+		_, err = c.client.CompleteTask(completeCtx, &membershipv1.CompleteTaskRequest{
+			WorkerId: c.workerID,
+			TaskId:   response.GetTask().GetId(),
+			Result:   result,
+			Error:    executionError,
+		})
+		cancel()
+		if err != nil {
+			return fmt.Errorf("complete task: %w", err)
+		}
+	}
+}
+
+func execute(task *membershipv1.Task) (int64, string) {
+	if task == nil {
+		return 0, "nil task"
+	}
+	switch task.GetOperation() {
+	case "SUM", "REDUCE_SUM", "MAP_IDENTITY":
+		var result int64
+		for _, number := range task.GetNumbers() {
+			result += number
+		}
+		return result, ""
+	case "MAP_SQUARE":
+		var result int64
+		for _, number := range task.GetNumbers() {
+			result += number * number
+		}
+		return result, ""
+	default:
+		return 0, fmt.Sprintf("unsupported operation %q", task.GetOperation())
+	}
+}
+
 func (c *Client) Close() error {
 	return c.conn.Close()
 }
